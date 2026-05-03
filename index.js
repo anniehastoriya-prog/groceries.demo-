@@ -26,16 +26,24 @@ const INVENTORY = [
  * @param {Item[]} items
  * @returns {number[]} ids of given items
  */
+
+// we want to return an array of all the ids from all the items
 function getIds(items) {
-  // TODO
+  const result = [];
+  // this gets us through all of the items and how to get their ids. and then the push line of code puts the ids into a new array
+  for (const item of items) {
+    result.push(item.id);
+  }
+  return result;
 }
 
 /**
  * @param {Item[]} items
  * @returns {string[]} categories of given items
  */
+// with this code we are returning a array of the category of items.
 function getCategories(items) {
-  // TODO
+  return items.map((item) => item.category);
 }
 
 /**
@@ -47,34 +55,50 @@ function getCategories(items) {
  * @param {Item[]} items
  * @returns {string[]} SKUs of given items
  */
+// in this one we want to grab some peices of information. for instance the ID, name and the namelength. but we also need the hashtags too.
 function getSkus(items) {
-  // TODO
+  return items.map((item) => `${item.id}#${item.name}#${item.name.length}`);
 }
 
 /**
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
+//for this one we want an array that returns a category but one that only that has the fruits.
 function getFruits(items) {
-  // TODO
+  const result = [];
+  for (const item of items) {
+    if (item.category === category) {
+      result.push(item);
+    }
+  }
+  return result;
 }
-
+console.log(getItemsByCategory(INVENTORY, "fruits"));
 /**
  * @param {Item[]} items
  * @param {string} category
  * @returns {Item[]} all items in the given category
  */
 function getItemsByCategory(items, category) {
-  // TODO
+  const result = [];
+  for (const item of items) {
+    if (item.category === category) {
+      result.push(item);
+    }
+  }
+  return result;
 }
-
+console.log(getItemsByCategory(INVENTORY, "dairy"));
+console.log(getItemsByCategory(INVENTORY, "vegtable"));
 /**
  * An item is considered "cheap" if its price is $2.50 or less.
  * @param {Item[]} items
  * @returns {Item[]} all cheap items
  */
+// in this one to get the code, filter is the best because i want to get all the cheap items, especially if the price is $2.50 or less
 function getCheapItems(items) {
-  // TODO
+  return items.filter((item) => item.price <= 2.5);
 }
 
 /**
@@ -82,7 +106,11 @@ function getCheapItems(items) {
  * @returns {number} the total quantity of all items given
  */
 function countItems(items) {
-  // TODO
+  let result = 0;
+  for (const item of items) {
+    result += item.quantity;
+  }
+  return result;
 }
 
 /**
@@ -90,7 +118,7 @@ function countItems(items) {
  * @returns {number} the cost of purchasing every single item
  */
 function getTotalCost(items) {
-  // TODO
+  return items.reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
 /**
@@ -98,5 +126,5 @@ function getTotalCost(items) {
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
-  // TODO
+  return items.reduce((acc, item) => (item.price > acc.price ? item : acc));
 }
